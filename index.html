@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بانگهێشتنامەی هاوسەرگیری شاهانە</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --gold-gradient: linear-gradient(135deg, #d4af37 0%, #fff2a3 50%, #aa7c11 100%);
+            --gold-border: rgba(212, 175, 55, 0.45);
+            --glass-bg: rgba(9, 23, 44, 0.88);
+            --glass-btn: linear-gradient(145deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.03) 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #030a16;
+            font-family: 'Noto Naskh Arabic', serif;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            overflow-x: hidden;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .sky-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at 50% 15%, #183c6b 0%, #0c203b 45%, #020712 100%);
+            z-index: -2;
+        }
+
+        .glitter-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .glitter {
+            position: absolute;
+            background: #ffd700;
+            border-radius: 50%;
+            box-shadow: 0 0 6px #ffd700, 0 0 14px rgba(255, 215, 0, 0.6);
+            animation: twinkle var(--speed, 3s) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.1; transform: scale(0.6); }
+            50% { opacity: 0.95; transform: scale(1.3); }
+        }
+
+        .music-float-btn {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            width: 44px;
+            height: 44px;
+            background: rgba(12, 32, 60, 0.85);
+            border: 1.5px solid var(--gold-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffd700;
+            cursor: pointer;
+            z-index: 300;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        /* ==================== پەڕی پێشەکی ==================== */
+        #front-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .envelope-perspective {
+            perspective: 1200px;
+            cursor: pointer;
+        }
+
+        .glass-envelope {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), rgba(12, 32, 60, 0.7));
+            border: 1.5px solid var(--gold-border);
+            border-radius: 16px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(255, 215, 0, 0.15);
+            transform-style: preserve-3d;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 130px solid rgba(197, 155, 39, 0.85);
+            transform-origin: top;
+            transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 5;
+            filter: drop-shadow(0 6px 12px rgba(0,0,0,0.5));
+        }
+
+        .envelope-pocket {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(6, 17, 33, 0.95) 0%, rgba(197, 155, 39, 0.3) 100%);
+            clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+            border-radius: 0 0 16px 16px;
+            z-index: 4;
+            backdrop-filter: blur(10px);
+        }
+
+        .diamond-seal {
+            position: absolute;
+            top: 110px;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 88px;
+            height: 78px;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: diamondGlow 2.5s infinite alternate;
+        }
+
+        @keyframes diamondGlow {
+            0% { filter: drop-shadow(0 0 10px #00f2fe); }
+            100% { filter: drop-shadow(0 0 25px #00a8ff); }
+        }
+
+        .diamond-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .seal-caption {
+            position: absolute;
+            top: 48%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+            pointer-events: none;
+        }
+
+        .letter-popup {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 290px;
+            height: 190px;
+            background: rgba(9, 23, 44, 0.95);
+            border: 1.5px solid var(--gold-border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+            z-index: 3;
+            opacity: 0;
+            transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+            backdrop-filter: blur(15px);
+        }
+
+        .letter-popup h2 {
+            font-size: 20px;
+            font-weight: 700;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            padding: 0 10px;
+        }
+
+        .glass-envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .glass-envelope.open .diamond-seal {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .glass-envelope.open .letter-popup {
+            opacity: 1;
+            transform: translateY(-130px) scale(1.04);
+            z-index: 6;
+        }
+
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 90;
+        }
+
+        /* ==================== پەڕی سەرەکی ==================== */
+        #main-page {
+            width: 100%;
+            max-width: 580px;
+            margin: 40px auto 60px auto;
+            padding: 0 16px;
+            display: none;
+            z-index: 10;
+        }
+
+        .main-card-container {
+            position: relative;
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            border-radius: 24px;
+            border: 1.5px solid var(--gold-border);
+            padding: 40px 24px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .bismillah-title {
+            font-size: 20px;
+            color: #ffd700;
+            margin-bottom: 24px;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        .bride-groom-names {
+            font-size: 34px;
+            font-weight: 700;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 24px;
+            line-height: 1.4;
+            width: 100%;
+        }
+
+        .invitation-text {
+            font-size: 15px;
+            line-height: 2;
+            color: #f1f5f9;
+            margin-bottom: 35px;
+            max-width: 460px;
+            text-align: center;
+        }
+
+        .diamond-photo-frame {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 40px auto;
+            transform: rotate(45deg);
+            border-radius: 16px;
+            padding: 3px;
+            background: var(--gold-gradient);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.6);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .diamond-photo-box {
+            width: 100%;
+            height: 100%;
+            border-radius: 13px;
+            position: relative;
+            overflow: hidden;
+            background: #09172c;
+        }
+
+        .diamond-photo-box img {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 142%;
+            height: 142%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ==================== کالێندەر ==================== */
+        .calendar-sheet-wrapper {
+            margin-bottom: 30px;
+            width: 100%;
+            max-width: 460px;
+        }
+
+        .offwhite-calendar-sheet {
+            position: relative;
+            background: #fdfbf7;
+            border-radius: 16px;
+            padding: 24px 16px 20px 16px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            border: 1.5px solid #dfd7c2;
+            color: #2c251d;
+        }
+
+        .sheet-binder-rings {
+            position: absolute;
+            top: -10px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 30px;
+        }
+
+        .sheet-ring {
+            width: 12px;
+            height: 18px;
+            background: linear-gradient(135deg, #bf953f, #fcf6ba, #aa771c);
+            border-radius: 4px;
+        }
+
+        .calendar-title-badge {
+            font-size: 16px;
+            font-weight: 700;
+            color: #8c6a1e;
+            margin-bottom: 16px;
+            border-bottom: 1px dashed #cfc5aa;
+            padding-bottom: 8px;
+            text-align: center;
+        }
+
+        .sheet-grid-table {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            width: 100%;
+            direction: ltr;
+        }
+
+        .sheet-day-header {
+            font-size: 12px;
+            font-weight: 700;
+            color: #88745c;
+            padding-bottom: 6px;
+            text-align: center;
+        }
+
+        .sheet-day-cell {
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: #3e3327;
+            position: relative;
+        }
+
+        .wedding-day-pin {
+            color: #ffffff !important;
+            font-weight: 800;
+            z-index: 2;
+        }
+
+        .heart-svg-marker {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 34px;
+            height: 34px;
+            z-index: -1;
+            filter: drop-shadow(0 2px 5px rgba(230, 20, 70, 0.4));
+            animation: pulseWeddingHeart 1.5s infinite alternate;
+        }
+
+        @keyframes pulseWeddingHeart {
+            0% { transform: translate(-50%, -50%) scale(0.92); }
+            100% { transform: translate(-50%, -50%) scale(1.12); }
+        }
+
+        .countdown-sheet-section {
+            margin-top: 16px;
+            border-top: 1px dashed #cfc5aa;
+            padding-top: 12px;
+        }
+
+        .timer-sheet-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #8c6a1e;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .countdown-sheet-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            direction: rtl;
+        }
+
+        .timer-sheet-cell {
+            background: #2c2214;
+            border: 1px solid #bf953f;
+            border-radius: 8px;
+            padding: 6px;
+            flex: 1;
+            max-width: 60px;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .timer-num-text {
+            font-family: 'Cinzel', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffd700;
+        }
+
+        .timer-lbl-text {
+            font-size: 10px;
+            color: #d8cbb5;
+        }
+
+        /* شوێنی ئاهەنگ */
+        .glass-box-section {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 18px;
+            padding: 20px 16px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(15px);
+            width: 100%;
+            max-width: 460px;
+        }
+
+        .hall-address-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .map-frame-box {
+            width: 100%;
+            height: 180px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            margin-bottom: 16px;
+        }
+
+        .map-frame-box iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .glass-raised-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            background: var(--glass-btn);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .glass-raised-btn:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 215, 0, 0.6);
+        }
+
+        .glass-raised-btn.map-btn i {
+            color: #00e5ff;
+        }
+
+        .glass-raised-btn.call-btn {
+            max-width: 460px;
+            margin-top: 10px;
+        }
+
+        .glass-raised-btn.call-btn i {
+            color: #00ff88;
+        }
+
+        .footer-note-text {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+            max-width: 460px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="music-float-btn" id="music-btn" title="مووزیک">
+        <i class="fa-solid fa-music" id="music-icon"></i>
+    </div>
+
+    <!-- فایلی دەنگی هاوسەرگیری -->
+    <audio id="wedding-music" loop preload="auto">
+        <source src="awzaxanm.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="sky-background"></div>
+    <div class="glitter-container" id="glitter-box"></div>
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- پەڕی پێشەکی -->
+    <div id="front-page">
+        <div class="envelope-perspective">
+            <div class="glass-envelope" id="envelope-elem">
+                <div class="envelope-flap"></div>
+                
+                <div class="diamond-seal" id="seal-btn">
+                    <svg class="diamond-svg" viewBox="0 0 100 85">
+                        <defs>
+                            <linearGradient id="diamondFace1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#00f2fe"/>
+                                <stop offset="50%" stop-color="#4facfe"/>
+                                <stop offset="100%" stop-color="#0052d4"/>
+                            </linearGradient>
+                            <linearGradient id="diamondFace2" x1="100%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#e0ffff"/>
+                                <stop offset="100%" stop-color="#1e73be"/>
+                            </linearGradient>
+                        </defs>
+                        <polygon points="25,5 75,5 100,30 50,80 0,30" fill="url(#diamondFace1)" stroke="#ffffff" stroke-width="1.5"/>
+                        <polygon points="25,5 75,5 60,30 40,30" fill="url(#diamondFace2)" opacity="0.75"/>
+                        <polygon points="25,5 40,30 0,30" fill="#00c3ff" opacity="0.6"/>
+                        <polygon points="75,5 100,30 60,30" fill="#0088cc" opacity="0.8"/>
+                        <polygon points="40,30 60,30 50,80" fill="#00f2fe" opacity="0.9"/>
+                        <polygon points="0,30 40,30 50,80" fill="#0052d4" opacity="0.75"/>
+                        <polygon points="100,30 60,30 50,80" fill="#003b99" opacity="0.85"/>
+                    </svg>
+                    <span class="seal-caption">بیکەرەوە</span>
+                </div>
+
+                <div class="envelope-pocket"></div>
+                <div class="letter-popup">
+                    <h2>بانگهێشت نامەی هاوسەرگیری</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- پەڕی سەرەکی -->
+    <main id="main-page">
+        <div class="main-card-container">
+            
+            <p class="bismillah-title">بەناوی خوای گەورە و میهرەبان</p>
+            
+            <h1 class="bride-groom-names">بووک & زاوا</h1>
+            
+            <p class="invitation-text">
+                بە دڵێکی پڕ لە خۆشی و شادیەوە و بەوپەڕی ڕێز و خۆشویستیەوە بەڕێزتان بانگهێشت دەکەین بۆ هاوبەشی کردنتان لەم ڕۆژە تایبەتەماندا ، تاوەکو پێکەوە ئاهەنگ بگێڕین
+            </p>
+
+            <div class="diamond-photo-frame">
+                <div class="diamond-photo-box">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="بووک و زاوا">
+                </div>
+            </div>
+
+            <!-- پەڕەی کالێندەر -->
+            <div class="calendar-sheet-wrapper">
+                <div class="offwhite-calendar-sheet">
+                    
+                    <div class="sheet-binder-rings">
+                        <div class="sheet-ring"></div>
+                        <div class="sheet-ring"></div>
+                        <div class="sheet-ring"></div>
+                        <div class="sheet-ring"></div>
+                    </div>
+
+                    <div class="calendar-title-badge">تشرینی یەکەم (مانگی ١٠) - ٢٠٢٧</div>
+                    
+                    <div class="sheet-grid-table">
+                        <div class="sheet-day-header">ش</div>
+                        <div class="sheet-day-header">ی</div>
+                        <div class="sheet-day-header">د</div>
+                        <div class="sheet-day-header">س</div>
+                        <div class="sheet-day-header">چ</div>
+                        <div class="sheet-day-header">پ</div>
+                        <div class="sheet-day-header">هـ</div>
+                        
+                        <div class="sheet-day-cell"></div>
+                        <div class="sheet-day-cell"></div>
+                        <div class="sheet-day-cell"></div>
+                        <div class="sheet-day-cell"></div>
+                        <div class="sheet-day-cell"></div>
+                        <div class="sheet-day-cell"></div>
+                        <div class="sheet-day-cell">1</div>
+                        
+                        <div class="sheet-day-cell">2</div>
+                        <div class="sheet-day-cell">3</div>
+                        <div class="sheet-day-cell">4</div>
+                        
+                        <div class="sheet-day-cell wedding-day-pin">
+                            <svg class="heart-svg-marker" viewBox="0 0 32 32">
+                                <path fill="#e61446" d="M16,28.261 C15.548,28.261 15.109,28.087 14.777,27.766 C13.784,26.804 2,15.405 2,9.5 C2,5.364 5.364,2 9.5,2 C12.062,2 14.417,3.298 16,5.372 C17.583,3.298 19.938,2 22.5,2 C26.636,2 30,5.364 30,9.5 C30,15.405 18.216,26.804 17.223,27.766 C16.891,28.087 16.452,28.261 16,28.261 Z"/>
+                            </svg>
+                            5
+                        </div>
+
+                        <div class="sheet-day-cell">6</div>
+                        <div class="sheet-day-cell">7</div>
+                        <div class="sheet-day-cell">8</div>
+                        <div class="sheet-day-cell">9</div>
+                        <div class="sheet-day-cell">10</div>
+                        <div class="sheet-day-cell">11</div>
+                        <div class="sheet-day-cell">12</div>
+                        <div class="sheet-day-cell">13</div>
+                        <div class="sheet-day-cell">14</div>
+                        <div class="sheet-day-cell">15</div>
+                    </div>
+
+                    <div class="countdown-sheet-section">
+                        <div class="timer-sheet-label">کاتی ماوە بۆ ڕۆژی هاوسەرگیری :</div>
+                        <div class="countdown-sheet-row">
+                            <div class="timer-sheet-cell">
+                                <div class="timer-num-text" id="t-days">--</div>
+                                <div class="timer-lbl-text">ڕۆژ</div>
+                            </div>
+                            <div class="timer-sheet-cell">
+                                <div class="timer-num-text" id="t-hours">--</div>
+                                <div class="timer-lbl-text">کاتژمێر</div>
+                            </div>
+                            <div class="timer-sheet-cell">
+                                <div class="timer-num-text" id="t-min">--</div>
+                                <div class="timer-lbl-text">خولەک</div>
+                            </div>
+                            <div class="timer-sheet-cell">
+                                <div class="timer-num-text" id="t-sec">--</div>
+                                <div class="timer-lbl-text">چرکە</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- شوێنی ئاهەنگ و نەخشە -->
+            <div class="glass-box-section">
+                <div class="hall-address-title">
+                    <i class="fa-solid fa-location-dot" style="color: #ffd700; margin-left: 6px;"></i>
+                    شوێنی ئاهەنگەکە : هۆڵی ئۆسکار - سلێمانی
+                </div>
+
+                <div class="map-frame-box">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d103328.74971485906!2d45.35084929858399!3d35.56686414999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40002dd94294cb77%3A0x6b44744d0339d047!2sSulaymaniyah!5e0!3m2!1sen!2siq!4v1700000000000!5m2!1sen!2siq" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+
+                <a href="https://maps.google.com/?q=Oscar+Hall+Sulaymaniyah" target="_blank" class="glass-raised-btn map-btn">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>کردنەوە لەسەر ئەپی گووگڵ ماپ</span>
+                </a>
+            </div>
+
+            <p class="footer-note-text">
+                بە ئامادە بونتان ئاهەنگەکەمان ڕازاوەتر دەکەن ، بۆ زانیاری زیاتر پەیوەندیمان پێوە بکەن
+            </p>
+            
+            <a href="tel:07700000000" class="glass-raised-btn call-btn">
+                <i class="fa-solid fa-phone-volume"></i>
+                <span>پەیوەندی کردن</span>
+            </a>
+
+        </div>
+    </main>
+
+    <script>
+        const glitterBox = document.getElementById('glitter-box');
+        for (let i = 0; i < 75; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'glitter';
+            const size = Math.random() * 2.8 + 1.2;
+            sparkle.style.width = size + 'px';
+            sparkle.style.height = size + 'px';
+            sparkle.style.top = Math.random() * 100 + 'vh';
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.setProperty('--speed', (Math.random() * 3 + 2) + 's');
+            glitterBox.appendChild(sparkle);
+        }
+
+        const music = document.getElementById('wedding-music');
+        const musicBtn = document.getElementById('music-btn');
+        const musicIcon = document.getElementById('music-icon');
+        let isPlaying = false;
+
+        function startMusic() {
+            music.currentTime = 0;
+            music.play().then(() => {
+                isPlaying = true;
+                musicIcon.className = "fa-solid fa-volume-high";
+            }).catch(() => {
+                isPlaying = false;
+                musicIcon.className = "fa-solid fa-volume-xmark";
+            });
+        }
+
+        musicBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (isPlaying) {
+                music.pause();
+                isPlaying = false;
+                musicIcon.className = "fa-solid fa-volume-xmark";
+            } else {
+                music.play();
+                isPlaying = true;
+                musicIcon.className = "fa-solid fa-volume-high";
+            }
+        });
+
+        const sealBtn = document.getElementById('seal-btn');
+        const envelopeElem = document.getElementById('envelope-elem');
+        const frontPage = document.getElementById('front-page');
+        const mainPage = document.getElementById('main-page');
+        let cardOpened = false;
+
+        sealBtn.addEventListener('click', () => {
+            if (cardOpened) return;
+            cardOpened = true;
+
+            // ئامادەکردنی دەنگ لە یەکەم کرتەدا بۆ ئەوەی ڕێگری لێ نەکرێت
+            music.play().then(() => {
+                music.pause();
+            }).catch(() => {});
+
+            envelopeElem.classList.add('open');
+
+            setTimeout(() => {
+                frontPage.style.display = 'none';
+                mainPage.style.display = 'block';
+                window.scrollTo({ top: 0 });
+                triggerFireworks();
+                
+                // لێدانی ڕاستەوخۆی مووزیک
+                startMusic();
+            }, 4000);
+        });
+
+        const weddingDate = new Date('October 5, 2027 18:00:00').getTime();
+
+        function calculateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            if (distance > 0) {
+                document.getElementById('t-days').innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
+                document.getElementById('t-hours').innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById('t-min').innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById('t-sec').innerText = Math.floor((distance % (1000 * 60)) / 1000);
+            }
+        }
+        setInterval(calculateCountdown, 1000);
+        calculateCountdown();
+
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.radius = Math.random() * 2.5 + 1.2;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 6 + 2;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.008;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.shadowColor = this.color;
+                ctx.shadowBlur = 10;
+                ctx.fill();
+                ctx.restore();
+            }
+            update() {
+                this.vx *= 0.98;
+                this.vy *= 0.98;
+                this.vy += 0.05;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+            }
+        }
+
+        function createExplosion(x, y) {
+            const colors = ['#ffd700', '#00f2fe', '#ffffff', '#ff3366', '#fca311'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            for (let i = 0; i < 50; i++) {
+                particles.push(new Particle(x, y, color));
+            }
+        }
+
+        function triggerFireworks() {
+            let count = 0;
+            const timer = setInterval(() => {
+                createExplosion(
+                    Math.random() * (canvas.width - 150) + 75,
+                    Math.random() * (canvas.height * 0.45) + 60
+                );
+                count++;
+                if (count > 9) clearInterval(timer);
+            }, 300);
+            renderCanvas();
+        }
+
+        function renderCanvas() {
+            requestAnimationFrame(renderCanvas);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                if (p.alpha > 0) {
+                    p.update();
+                    p.draw();
+                } else {
+                    particles.splice(index, 1);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
